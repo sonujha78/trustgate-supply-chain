@@ -1,0 +1,13 @@
+services:
+  orders:
+    image: ${ORDERS_IMAGE:?run through gate.py}
+    environment: {SERVICE_NAME: orders}
+    ports: ["127.0.0.1:9001:8000"]
+  inventory:
+    image: ${INVENTORY_IMAGE:?run through gate.py}
+    environment: {SERVICE_NAME: inventory}
+    ports: ["127.0.0.1:9002:8000"]
+  notifications:
+    image: ${NOTIFICATIONS_IMAGE:?run through gate.py}
+    environment: {SERVICE_NAME: notifications}
+    ports: ["127.0.0.1:9003:8000"]
