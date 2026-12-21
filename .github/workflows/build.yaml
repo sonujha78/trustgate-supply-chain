@@ -30,6 +30,20 @@ jobs:
         with:
           context: services/${{ matrix.service }}
           push: ${{ github.event_name == 'push' }}
+          load: ${{ github.event_name != 'push' }}
           tags: ghcr.io/${{ github.repository_owner }}/trustgate-${{ matrix.service }}:${{ github.sha }}
       - if: github.event_name == 'push'
         run: echo "${{ matrix.service }} ${{ steps.build.outputs.digest }}" >> "$GITHUB_STEP_SUMMARY"
+      - uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          image: ghcr.io/${{ github.repository_owner }}/trustgate-${{ matrix.service }}:${{ github.sha }}
+          format: spdx-json
+          output-file: sbom-${{ matrix.service }}.spdx.json
+          artifact-name: sbom-${{ matrix.service }}.spdx.json
+      - uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+        with:
+          sbom: sbom-${{ matrix.service }}.spdx.json
+          output-format: table
+          severity-cutoff: critical
+          only-fixed: true
+          fail-build: true
