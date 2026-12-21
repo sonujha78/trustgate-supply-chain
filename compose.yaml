@@ -1,0 +1,13 @@
+services:
+  orders:
+    build: ./services/orders
+    environment: {SERVICE_NAME: orders}
+    ports: ["127.0.0.1:8001:8000"]
+  inventory:
+    build: ./services/inventory
+    environment: {SERVICE_NAME: inventory}
+    ports: ["127.0.0.1:8002:8000"]
+  notifications:
+    build: ./services/notifications
+    environment: {SERVICE_NAME: notifications}
+    ports: ["127.0.0.1:8003:8000"]
